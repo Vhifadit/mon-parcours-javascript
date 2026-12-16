@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generateur de mot de passe aleatoire </title>
+</head>
+<body>
+    <h1>Generateur de mot de passe </h1>
+    <input type="text" id="motdepasse" readonly>
+    <button id="generer">Generer</button>
+    <button id="copier">Copier</button>
+    <br><br>
+    <label>Longueur du mot de passe </label>
+    <input type="number" id="longueur" value="12" min="4" max="50">
+    <br><br>
+    <label>
+        <input type="checkbox" id="majuscules" checked>Majuscules
+    </label>
+    <br>
+     <label>
+        <input type="checkbox" id="minuscules" checked>Minuscules
+    </label>
+    <br>
+    <label>
+        <input type="checkbox" id="chiffres" checked>Chiffres 
+    </label>
+    <br>
+     <label>
+        <input type="checkbox" id="symboles" checked>Symboles
+    </label>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de depenses </title>
+</head>
+<body>
+    <h1>Mon gestionnaire de depenses </h1>
+    <h2>Mon solde : <span id="solde">0</span></h2>
+    <h2>Ajouter une transaction</h2>
+    <form id="formulaire">
+        <label for="description">Description :</label>
+        <input type="text" id="description" placeholder="Ex : Achat de nourriture">
+        <label for="montant">Montant :</label>
+        <input type="number" id="montant" placeholder="Ex : 5000">
+        <label for="type">Type</label>
+        <select  id="type">
+            <option value="depense">Depense</option>
+            <option value="revenu">Revenu</option>
+        </select>
+        <label for="date">Date :</label>
+        <input type="date" id="date">
+
+        <button type="submit">Ajouter</button>
+    </form>
+    <h2> Historique des transactions </h2>
+    <ul id="historique"></ul>
+    <script src="script.js"></script>
+</body>
+</html>

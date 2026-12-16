@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplication Meteo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!--zone de recherche-->
+   <h1> Aplication Meteo </h1> 
+   <div class="recherche">
+    <input type="text" id="ville" placeholder="Entrer une ville ">
+    <buttton id="rechercher">Rechercher</buttton>
+   </div>
+   <!-- zone d'affichage de la meteo -->
+    <div class="meteo" id="meteo">
+        <h2 id="nomVille">Nom de la Ville</h2>
+        <h3 id="temperature">-- C</h3>
+        <p id="description">Description Meteo</p>
+        <p>Humidite : <span id="humidite">--</span>%</p>
+        <p>Vent : <span id="vent">--</span>km/h</p>
+    </div>
+    <!--zone des messages d'erreur-->
+    <p id="erreur"></p>
+   <script src="script.js"></script>
+</body>
+</html>

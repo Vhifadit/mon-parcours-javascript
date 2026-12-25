@@ -20,6 +20,28 @@ formulaire.addEventListener("submit",function(event){
     let nouvelletache = document.createElement("li");
 
     let boutonsupprimer = document.createElement("button");
+    // Créer un élément pour contenir le titre
+    let texteTache = document.createElement("span");
+
+    // Ajouter le titre dans cet élément
+    texteTache.textContent = titre;
+
+    // Créer le bouton Modifier
+    let boutonModifier = document.createElement("button");
+
+    // Définir son texte
+    boutonModifier.textContent = "Modifier";
+
+        boutonModifier.addEventListener("click", function() {
+
+        let nouveauTitre = prompt("Modifier votre tâche :", texteTache.textContent);
+
+        if (nouveauTitre !== null && nouveauTitre.trim() !== "") {
+            texteTache.textContent = nouveauTitre.trim();
+        }
+
+    });
+
 
     boutonsupprimer.textContent = "Supprimer";
 
@@ -28,8 +50,9 @@ formulaire.addEventListener("submit",function(event){
     })
 
     
-    nouvelletache.textContent = titre ;
-    nouvelletache.appendChild(boutonsupprimer);
+    nouvelletache.appendChild(texteTache)
+    nouvelletache.appendChild(boutonsupprimer)
+    nouvelletache.appendChild(boutonModifier)
 
 
     nouvelletache.addEventListener("click", function(){

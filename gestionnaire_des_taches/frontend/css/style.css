@@ -62,3 +62,24 @@ button:hover {
     text-decoration: line-through;
     color: #999;
 }
+
+/* Liste des tâches */
+#liste-taches {
+    list-style: none;
+}
+
+/* Chaque tâche */
+#liste-taches li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    margin-bottom: 0.625rem;
+    border: 1px solid #eee;
+    border-radius: 0.5rem;
+}
+
+/* Bouton de suppression */
+#liste-taches li button {
+    background-color: #dc2626;
+}

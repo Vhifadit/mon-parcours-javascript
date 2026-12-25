@@ -1,0 +1,64 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    padding: 1.875rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    margin-bottom: 0.625rem;
+    color: #2563eb;
+}
+
+main {
+    max-width: 37.5rem;
+    margin: auto;
+}
+
+section {
+    background-color: white;
+    padding: 1.5625rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0.625rem;
+}
+
+section h2 {
+    margin-bottom: 1.25rem;
+}
+
+form {
+    display: flex;
+    gap: 0.625rem;
+}
+
+input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 0.3125rem;
+    font-size: 1rem;
+}
+
+button {
+    padding: 0.75rem 1.25rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.3125rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+/* Apparence d'une tâche terminée */
+.terminee {
+    text-decoration: line-through;
+    color: #999;
+}

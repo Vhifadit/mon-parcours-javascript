@@ -6,6 +6,8 @@ let champTache = document.getElementById("titre-tache");
 
 // Récupérer la liste des tâches
 let listeTaches = document.getElementById("liste-taches");
+// recuperation du champ date 
+let champDate = document.getElementById("date-tache");
 console.log(formulaire);
 console.log(champTache);
 console.log(listeTaches);

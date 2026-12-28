@@ -8,14 +8,17 @@ let champTache = document.getElementById("titre-tache");
 let listeTaches = document.getElementById("liste-taches");
 // recuperation du champ date 
 let champDate = document.getElementById("date-tache");
-console.log(formulaire);
-console.log(champTache);
-console.log(listeTaches);
+// Récupérer le champ de priorité
+let champPriorite = document.getElementById("priorite-tache");
+
 
 formulaire.addEventListener("submit",function(event){
     event.preventDefault();
     let titre  = champTache.value.trim();
     let date = champDate.value;
+    // Récupérer la priorité choisie
+    let priorite = champPriorite.value;
+    console.log(priorite)
     console.log(date);
     if ( titre === ""){
         alert("veuillez renseigner une tache ")
@@ -41,7 +44,8 @@ formulaire.addEventListener("submit",function(event){
     // Définir son texte
     boutonModifier.textContent = "Modifier";
 
-        boutonModifier.addEventListener("click", function() {
+
+    boutonModifier.addEventListener("click", function() {
 
         let nouveauTitre = prompt("Modifier votre tâche :", texteTache.textContent);
 
@@ -50,11 +54,29 @@ formulaire.addEventListener("submit",function(event){
         }
         // demande de  modification de  la date
        let  nouveauChampDate = document.createElement("input")
-       
-        let nouvelleDate = prompt("Modofier la date (AAA-MM-JJ) : ",dateTache.textContent);
-        if (nouvelleDate !== null) {
-            dateTache.textContent =nouvelleDate.trim();
-        }
+         //transformer le champs en un champs date juste pour la selection direct des dates afin d'eviter les erreurs de date  malformer 
+
+       nouveauChampDate.type = "date";
+          //  notre  nouveau  champs input de date  recupere la valeur ou le contenu present dans le champs date de la nouvelle tache 
+
+       nouveauChampDate.value =dateTache.textContent;
+            //ici c'est  un ecouteur evenement   de changement   sur le  champs input date  nouvellement creer 
+
+        nouveauChampDate.addEventListener("change",function(){
+                // l'orsque l'utilisateut clique sur modifier  et apres avoir valide le prompte du nom de la tache 
+                // et  bah la , le nouveau champs  notre datetache qui n'est rien d'autre que non element  d'affichage de la date 
+                // va maintenant contenir notre input date 
+            dateTache.textContent = nouveauChampDate.value;
+                // ici c'est juste  un affichage ou je dirai un remplacement  de nouveauchampdate pas datetache 
+                // ici  c'est enfaite apres la modif 
+            
+            informationsTache.replaceChild(dateTache , nouveauChampDate);
+           
+        })
+        //nous permet  en faite le  remplacer  notre champs  d'affichage de la date pas le  champs de saisir 
+        // afin de modifier la date 
+        informationsTache.replaceChild(nouveauChampDate, dateTache);
+      
 
     });
 

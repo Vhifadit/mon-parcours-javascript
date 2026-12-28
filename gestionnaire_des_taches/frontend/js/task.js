@@ -15,6 +15,8 @@ console.log(listeTaches);
 formulaire.addEventListener("submit",function(event){
     event.preventDefault();
     let titre  = champTache.value.trim();
+    let date = champDate.value;
+    console.log(date);
     if ( titre === ""){
         alert("veuillez renseigner une tache ")
         return; 
@@ -27,6 +29,11 @@ formulaire.addEventListener("submit",function(event){
 
     // Ajouter le titre dans cet élément
     texteTache.textContent = titre;
+    // Créer un élément pour afficher la date
+    let dateTache = document.createElement("small");
+
+    // Ajouter la date choisie
+    dateTache.textContent = date;
 
     // Créer le bouton Modifier
     let boutonModifier = document.createElement("button");
@@ -41,6 +48,13 @@ formulaire.addEventListener("submit",function(event){
         if (nouveauTitre !== null && nouveauTitre.trim() !== "") {
             texteTache.textContent = nouveauTitre.trim();
         }
+        // demande de  modification de  la date
+       let  nouveauChampDate = document.createElement("input")
+       
+        let nouvelleDate = prompt("Modofier la date (AAA-MM-JJ) : ",dateTache.textContent);
+        if (nouvelleDate !== null) {
+            dateTache.textContent =nouvelleDate.trim();
+        }
 
     });
 
@@ -50,11 +64,17 @@ formulaire.addEventListener("submit",function(event){
     boutonsupprimer.addEventListener("click" , function(){
         nouvelletache.remove();
     })
+    // Créer un conteneur pour le titre et la date
+    let informationsTache = document.createElement("div");
 
+    // Ajouter le titre et la date dans le conteneur
+    informationsTache.appendChild(texteTache);
+    informationsTache.appendChild(dateTache);
     
-    nouvelletache.appendChild(texteTache)
+    nouvelletache.appendChild(informationsTache)
     nouvelletache.appendChild(boutonsupprimer)
     nouvelletache.appendChild(boutonModifier)
+   
 
 
     nouvelletache.addEventListener("click", function(){
@@ -67,6 +87,7 @@ formulaire.addEventListener("submit",function(event){
     listeTaches.appendChild(nouvelletache)
 
     champTache.value = "";
+    champDate.value = "";
 
     console.log(titre)
 

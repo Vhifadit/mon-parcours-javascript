@@ -83,3 +83,13 @@ button:hover {
 #liste-taches li button {
     background-color: #dc2626;
 }
+#liste-taches li div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+#liste-taches li small {
+    color: #777;
+    font-size: 0.8rem;
+}
